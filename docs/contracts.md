@@ -2,7 +2,7 @@
 
 Every route across the services, and who calls it. Compiled on 2026-12-09 from each repo's `CLAUDE.md`. When a route changes, update the service's `CLAUDE.md` and this file in the same session.
 
-Order of trust when sources disagree: the code, then the Postman collection, then this file and the READMEs.
+Order of trust when sources disagree: the code, then the Postman collection (`docs/postman/`), then this file and the READMEs.
 
 ## How the pieces connect
 

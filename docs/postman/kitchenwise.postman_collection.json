@@ -1,0 +1,1057 @@
+{
+  "info": {
+    "_postman_id": "f3374eac-9ce6-4680-8fb4-752a03d95efb",
+    "name": "KitchenWise API",
+    "description": "All KitchenWise service routes. Pick the 'KitchenWise Local' or 'KitchenWise Vercel' environment. Secrets live only in your environment, never in this file. Register, Login, and Login With Code save the JWT to {{authToken}} automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "user-auth-service",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Test\",\n  \"lastName\": \"User\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\",\n  \"phone\": \"{{testPhone}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/register",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Saves the JWT into the active environment so protected requests can use {{authToken}}.",
+                  "const body = pm.response.json();",
+                  "if (body && body.token) {",
+                  "  pm.environment.set(\"authToken\", body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/login",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Saves the JWT into the active environment so protected requests can use {{authToken}}.",
+                  "const body = pm.response.json();",
+                  "if (body && body.token) {",
+                  "  pm.environment.set(\"authToken\", body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/logout",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/profile",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User Profile",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/delete-user",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "delete-user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/health",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Test\",\n  \"lastName\": \"Updated\",\n  \"phone\": \"{{testPhone}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/update-profile",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "update-profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/forgot-password",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "forgot-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"token\": \"{{resetToken}}\",\n  \"newPassword\": \"{{newPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/reset-password",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reset-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Login Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/send-login-code",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "send-login-code"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login With Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"code\": \"{{loginCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/api/login-with-code",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login-with-code"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Saves the JWT into the active environment so protected requests can use {{authToken}}.",
+                  "const body = pm.response.json();",
+                  "if (body && body.token) {",
+                  "  pm.environment.set(\"authToken\", body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kitchenwise-diet-profile-service",
+      "item": [
+        {
+          "name": "Create Nutritional Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 37,\n  \"sex\": \"female\",\n  \"weight\": 65,\n  \"height\": 175,\n  \"activityLevel\": \"moderate\",\n  \"dietaryPreferences\": [\n    \"Normal\"\n  ],\n  \"budgetLevel\": \"Normal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dietProfileBaseUrl}}/api/create-nutritional-profile",
+              "host": [
+                "{{dietProfileBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "create-nutritional-profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{dietProfileBaseUrl}}/api/health",
+              "host": [
+                "{{dietProfileBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Nutritional Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 45,\n  \"sex\": \"male\",\n  \"weight\": 75,\n  \"height\": 165,\n  \"activityLevel\": \"moderate\",\n  \"dietaryPreferences\": [\n    \"Normal\"\n  ],\n  \"budgetLevel\": \"Minimal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dietProfileBaseUrl}}/api/update-nutritional-profile",
+              "host": [
+                "{{dietProfileBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "update-nutritional-profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Nutritional Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{dietProfileBaseUrl}}/api/get-nutritional-profile",
+              "host": [
+                "{{dietProfileBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "get-nutritional-profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Nutritional Profile",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{dietProfileBaseUrl}}/api/delete-nutritional-profile",
+              "host": [
+                "{{dietProfileBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "delete-nutritional-profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "kitchenwise-meal-plan-service",
+      "item": [
+        {
+          "name": "Test Get Meal Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 37,\n  \"sex\": \"female\",\n  \"weight\": 65,\n  \"height\": 175,\n  \"activityLevel\": \"moderate\",\n  \"dietaryPreferences\": [\n    \"Normal\"\n  ],\n  \"budgetLevel\": \"Normal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{mealPlanBaseUrl}}/api/meal-plan",
+              "host": [
+                "{{mealPlanBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meal-plan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test Get Meal Plan Images",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"mealplan-001\",\n  \"date\": \"2023-10-07\",\n  \"meals\": [\n    {\n      \"id\": \"meal-001\",\n      \"name\": \"breakfast\",\n      \"foods\": [\n        {\n          \"id\": \"food-001\",\n          \"name\": \"Oatmeal with Banana\",\n          \"calories\": 250,\n          \"protein\": 6,\n          \"carbs\": 45,\n          \"fat\": 3,\n          \"quantity\": \"1 bowl\"\n        }\n      ]\n    },\n    {\n      \"id\": \"meal-002\",\n      \"name\": \"lunch\",\n      \"foods\": [\n        {\n          \"id\": \"food-002\",\n          \"name\": \"Chickpea Salad\",\n          \"calories\": 300,\n          \"protein\": 12,\n          \"carbs\": 50,\n          \"fat\": 6,\n          \"quantity\": \"1 bowl\"\n        }\n      ]\n    },\n    {\n      \"id\": \"meal-003\",\n      \"name\": \"dinner\",\n      \"foods\": [\n        {\n          \"id\": \"food-003\",\n          \"name\": \"Vegetable Stir-Fry with Rice\",\n          \"calories\": 400,\n          \"protein\": 10,\n          \"carbs\": 70,\n          \"fat\": 10,\n          \"quantity\": \"1 plate\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{mealPlanBaseUrl}}/api/meal-plan-images",
+              "host": [
+                "{{mealPlanBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meal-plan-images"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test Get Meal Plan With Price",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 37,\n  \"sex\": \"female\",\n  \"weight\": 65,\n  \"height\": 175,\n  \"activityLevel\": \"moderate\",\n  \"dietaryPreferences\": [\n    \"Normal\"\n  ],\n  \"budgetLevel\": \"Normal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{mealPlanBaseUrl}}/api/meal-plan-with-price",
+              "host": [
+                "{{mealPlanBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meal-plan-with-price"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test GPT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"What is a good high-protein dinner?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{mealPlanBaseUrl}}/api/test-gpt",
+              "host": [
+                "{{mealPlanBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "test-gpt"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test Dall-E",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"A colorful vegan buddha bowl\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{mealPlanBaseUrl}}/api/test-dalle",
+              "host": [
+                "{{mealPlanBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "test-dalle"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "kitchenwise-plan-storage-service",
+      "item": [
+        {
+          "name": "Create User Meal Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-04-29T00:00:00.000Z\",\n  \"mealPlan\": {\n    \"id\": \"mealplan_001\",\n    \"date\": \"2026-04-29T00:00:00.000Z\",\n    \"meals\": [\n      {\n        \"id\": \"meal_001\",\n        \"name\": \"breakfast\",\n        \"foods\": [\n          {\n            \"id\": \"food_001\",\n            \"name\": \"Eggs\",\n            \"calories\": 200,\n            \"protein\": 12,\n            \"carbs\": 2,\n            \"fat\": 15\n          }\n        ]\n      }\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{planStorageBaseUrl}}/api/create-user-meal-plan",
+              "host": [
+                "{{planStorageBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "create-user-meal-plan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{planStorageBaseUrl}}/health",
+              "host": [
+                "{{planStorageBaseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User Meal Plan",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-04-29T00:00:00.000Z\",\n  \"mealPlan\": {\n    \"id\": \"mealplan_001\",\n    \"date\": \"2026-04-29T00:00:00.000Z\",\n    \"meals\": [\n      {\n        \"id\": \"meal_001\",\n        \"name\": \"breakfast\",\n        \"foods\": [\n          {\n            \"id\": \"food_001\",\n            \"name\": \"Beef\",\n            \"calories\": 400,\n            \"protein\": 99,\n            \"carbs\": 2,\n            \"fat\": 20\n          }\n        ]\n      }\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{planStorageBaseUrl}}/api/update-user-meal-plan",
+              "host": [
+                "{{planStorageBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "update-user-meal-plan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User Meal Plan",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{planStorageBaseUrl}}/api/delete-user-meal-plan",
+              "host": [
+                "{{planStorageBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "delete-user-meal-plan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Meal Plan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{planStorageBaseUrl}}/api/get-user-meal-plan",
+              "host": [
+                "{{planStorageBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "get-user-meal-plan"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "kitchenwise-grocery-service",
+      "item": [
+        {
+          "name": "Find all grocery stores within radius",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 38.8,\n  \"longitude\": -88.8,\n  \"radius\": 40000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{groceryBaseUrl}}/api/find-grocery-markets-within-radius",
+              "host": [
+                "{{groceryBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "find-grocery-markets-within-radius"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{groceryBaseUrl}}/api/health",
+              "host": [
+                "{{groceryBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "kitchenwise-recipe-service",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{recipeBaseUrl}}/api/health",
+              "host": [
+                "{{recipeBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recipe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"recipe-001\",\n  \"name\": \"breakfast\",\n  \"foods\": [\n    {\n      \"id\": \"food-001\",\n      \"name\": \"Scrambled Eggs\",\n      \"calories\": 220,\n      \"protein\": 14,\n      \"carbs\": 2,\n      \"fat\": 16,\n      \"quantity\": \"2 large eggs\"\n    },\n    {\n      \"id\": \"food-002\",\n      \"name\": \"Whole Wheat Toast\",\n      \"calories\": 80,\n      \"protein\": 3,\n      \"carbs\": 15,\n      \"fat\": 1,\n      \"quantity\": \"1 slice\"\n    },\n    {\n      \"id\": \"food-003\",\n      \"name\": \"Avocado\",\n      \"calories\": 160,\n      \"protein\": 2,\n      \"carbs\": 9,\n      \"fat\": 15\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{recipeBaseUrl}}/api/get-recipe",
+              "host": [
+                "{{recipeBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "get-recipe"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

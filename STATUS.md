@@ -80,4 +80,5 @@ Per-service details live in each repo's `CLAUDE.md`.
 
 Newest first. One or two lines per session: what changed and in which repo.
 
+- **2026-12-09** (hub): added the sanitized Postman collection and Local/Vercel environment templates in `docs/postman/`. Meal-plan request bodies now use valid enum values.
 - **2026-12-09** (hub): created kitchenwise-hub with STATUS, ROADMAP, DECISIONS, docs/contracts.md, and a clone script.

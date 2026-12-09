@@ -20,3 +20,8 @@ _archive/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Exceptions: the sanitized collection and empty environment templates are safe to commit.
+# Filled-in environments (real tokens/passwords) stay ignored by the rules above.
+!docs/postman/kitchenwise.postman_collection.json
+!docs/postman/*.template.postman_environment.json

@@ -47,7 +47,7 @@ Vercel project names and URLs still use the old repo names on purpose. Renaming 
 - All three Mongo services (user-auth, diet-profile, plan-storage) read the full connection string from `MONGO_URI`.
 - Every service allows CORS from all origins. The Express services use `cors()` (recipe restricts it if `CORS_ORIGIN` is set); grocery uses `applyCors()` in `services/helpers/cors.ts`, which each `api/` handler calls first.
 - Protected routes take `Authorization: Bearer <token>`. The user ID comes from the verified token, never from the request body.
-- The Postman collection (kept outside the repos) is the tested source of truth for routes and request bodies. Where a README disagrees with it, trust the code first, then Postman, and flag the README as stale.
+- The Postman collection in `docs/postman/` is the tested source of truth for routes and request bodies. It is sanitized: secrets are `{{variables}}` filled in from local Postman environments. Where a README disagrees with it, trust the code first, then Postman, and flag the README as stale.
 
 ## Product decisions already made
 
@@ -65,4 +65,4 @@ Vercel project names and URLs still use the old repo names on purpose. Renaming 
 
 ## Secrets
 
-Never commit `.env` files, API keys, JWTs, or passwords. Never copy values from the Postman collection into code, tests, or docs; it contains real tokens and passwords.
+Never commit `.env` files, API keys, JWTs, or passwords. Never commit a raw Postman export or a filled-in Postman environment; only the sanitized files in `docs/postman/` belong in git. Never copy values from a Postman environment into code, tests, or docs.
