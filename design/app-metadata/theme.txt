@@ -1,0 +1,87 @@
+/**Color System **/
+
+/*Primary Deep Green*/
+--color-primary-900: #14291F /* darkest — hover states on primary buttons */
+--color-primary-700: #1B4332  /* main brand green — headers, primary buttons, nav */
+--color-primary-500: #2D6A4F   /* mid green — secondary buttons, active states */
+--color-primary-100: #B7CFC0   /* light green — subtle backgrounds, tags */
+
+/*Neutral Cream Base*/
+--color-bg: #FAF6EE            /* page background */
+--color-surface: #FFFFFF       /* cards, modals, inputs */
+--color-border: #E8E2D4        /* hairline borders, dividers */
+
+/*Text*/
+--color-text-primary: #1B2B22   /* body copy, headings — near-black w/ green undertone */
+--color-text-secondary: #6B7A6E /* metadata, captions, muted labels */
+--color-text-on-primary: #FAF6EE /* text placed on green backgrounds */
+
+/*Accent gold - use sparingly*/
+--color-accent: #C9A227         /* CTAs, highlights, active nav indicator */
+--color-accent-light: #F3E7C9   /* accent backgrounds, badges */
+
+/*Semantic (functional states — needed regardless of brand palette)*/
+--color-success: #2D6A4F        /* reuse primary-500, keeps it in-family */
+--color-error: #B3261E
+--color-warning: #B8860B
+--color-info: #4A6572
+
+
+/**Typography**/
+/*Font Families*/
+--font-heading: 'Manrope', -apple-system, sans-serif
+--font-body: 'Inter', -apple-system, sans-serif
+
+/*Weights - only these two everywhere */
+--weight-regular: 400
+--weight-medium: 500
+
+/*Responsive type scale*/
+--text-h1: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);   /* page titles */
+--text-h2: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); /* section headers */
+--text-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);/* card titles */
+--text-body: 1rem;        /* 16px — never scale body text down on mobile */
+--text-small: 0.8125rem;  /* 13px — metadata, captions */
+--text-tiny: 0.6875rem;   /* 11px — timestamps, fine print */
+
+
+/**Buttons**/
+.btn-primary {
+  background: var(--color-primary-700);
+  color: var(--color-text-on-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-medium);
+  border-radius: 10px;
+  padding: 12px 20px;
+}
+.btn-primary:hover { background: var(--color-primary-900); }
+
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-primary-900);
+  /* use only for the single primary CTA per screen */
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-primary-700);
+  border: 1.5px solid var(--color-primary-700);
+}
+
+/**Links**/
+a {
+  color: var(--color-primary-700);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+
+/* breakpoints */
+--bp-mobile: 0px;      /* base styles = mobile-first */
+--bp-tablet: 768px;
+--bp-desktop: 1024px;
+--bp-wide: 1440px;

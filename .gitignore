@@ -1,0 +1,22 @@
+# Service repos: each is its own git repo with its own remote.
+# The hub tracks docs only, never service code.
+kitchenwise-frontend/
+user-auth-service/
+kitchenwise-diet-profile-service/
+kitchenwise-meal-plan-service/
+kitchenwise-plan-storage-service/
+kitchenwise-grocery-service/
+kitchenwise-recipe-service/
+
+# Retired code (kept locally only)
+_archive/
+
+# Local tooling and secrets
+.vscode/
+.env
+.env.*
+*.postman_collection.json
+*.postman_environment.json
+node_modules/
+.DS_Store
+Thumbs.db
