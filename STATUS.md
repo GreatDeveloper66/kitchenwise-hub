@@ -6,20 +6,20 @@ Update this file at the end of every work session. The top section is what to re
 
 ## Where I left off
 
-The hub repo was set up on 2026-12-09. Before that, the most recent work (late November) was on three feature branches that are pushed but not merged:
+2026-12-09 was an organization day, with no service code changed. Set up the kitchenwise-hub repo (status, roadmap, decisions, API contracts, sanitized Postman collection), synced the docs to the Claude Project, and cleared the line-ending-only changes in recipe-service.
 
-- **kitchenwise-recipe-service** `feature/estimated-costs`: AI-estimated ingredient costs and a recipe total.
+Feature work is still where it was in late November: three branches are pushed but not merged.
+
+- **kitchenwise-recipe-service** `feature/estimated-costs`: AI-estimated ingredient costs and a recipe total. Working tree is clean.
 - **kitchenwise-frontend** `feature/plan-screen`: the Plan screen.
 - **kitchenwise-frontend** `feature/meal-detail`: the meal detail screen with an on-demand recipe. It is built on top of `feature/plan-screen`, so merging it brings in both.
 
-This section was rebuilt from the git history, not from notes. Correct it if it's wrong.
-
 ## Next step
 
-1. **recipe-service:** the 2 modified files on `feature/estimated-costs` (`CLAUDE.md`, `src/controllers/recipeControllers.ts`) differ from the last commit only in line endings (CRLF vs LF), with no content changes. Discard them with `git checkout -- .` or commit them; don't leave them hanging.
-2. **recipe-service:** test `POST /api/get-recipe` on `feature/estimated-costs` (Postman), confirm the JSON, then merge into `main`. Backend first, frontend after.
-3. **frontend:** merge `feature/plan-screen`, then `feature/meal-detail`, into `main` (or just `feature/meal-detail`, which contains both).
-4. **user-auth-service:** delete the `forgot-password` branch. It is fully merged into `master`.
+1. **recipe-service:** test `POST /api/get-recipe` on `feature/estimated-costs` in Postman, confirm the JSON, then merge into `main`. Backend first, frontend after.
+2. **frontend:** merge `feature/plan-screen`, then `feature/meal-detail`, into `main` (or just `feature/meal-detail`, which contains both).
+3. **user-auth-service:** delete the `forgot-password` branch. It is fully merged into `master`.
+4. **frontend:** refresh `kitchenwise-frontend/CLAUDE.md` (Profile is built; add Plan and meal detail after merging).
 
 ## Open branches
 
@@ -80,5 +80,6 @@ Per-service details live in each repo's `CLAUDE.md`.
 
 Newest first. One or two lines per session: what changed and in which repo.
 
+- **2026-12-09** (recipe-service): discarded CRLF-only changes on `feature/estimated-costs`. Fixed the meal-plan budget/diet values in the working Postman collection.
 - **2026-12-09** (hub): added the sanitized Postman collection and Local/Vercel environment templates in `docs/postman/`. Meal-plan request bodies now use valid enum values.
 - **2026-12-09** (hub): created kitchenwise-hub with STATUS, ROADMAP, DECISIONS, docs/contracts.md, and a clone script.
