@@ -131,7 +131,7 @@ Body: one meal, `{ id, name, foods: [...] }` (non-empty `foods`).
 
 Response: `{ title, servings, prepTime, cookTime, description, ingredients, directions, estimatedTotalCost }`. Each ingredient: `{ name, standardName, quantity, unit, preparation, display, estimatedCost }`. `unit`: `g | ml | oz | lb | each | tsp | tbsp | cup | slice`. `standardName` is an entry from the standard ingredient list or `null`. Costs are AI estimates in USD. Errors: 400 `{ error, details }`, 502 `{ error }`.
 
-Note: `estimatedCost` and `estimatedTotalCost` are on `feature/estimated-costs` as of 2026-12-09. Check whether that branch is merged before relying on them.
+Note: `estimatedCost` and `estimatedTotalCost` have been on recipe-service `main` since 2026-12-28. The frontend starts showing them when `feature/recipe-costs` is merged.
 
 ## Frontend environment variables
 

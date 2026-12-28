@@ -8,7 +8,7 @@ The `kitchenwise` folder is its own repo (`kitchenwise-hub`) holding project doc
 
 ## By 2026-11-25: Recipe ingredient costs are AI estimates, labeled as such
 
-No real price data exists, so recipe-service asks the model for a per-ingredient cost, rounds to cents, and sums the total itself (never trusts a model total). The UI must say "estimated". Real pricing comes later from the mock inventory service. (On `feature/estimated-costs`, not yet merged.)
+No real price data exists, so recipe-service asks the model for a per-ingredient cost, rounds to cents, and sums the total itself (never trusts a model total). The UI must say "estimated". Real pricing comes later from the mock inventory service. (Merged into recipe-service `main` on 2026-12-28.)
 
 ## By 2026-11-24: One-day plans, regenerated only when the diet profile changes
 

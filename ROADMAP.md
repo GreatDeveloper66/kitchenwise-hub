@@ -4,10 +4,9 @@ Rough order, top first. Move items to STATUS.md's "What works" when they ship, a
 
 ## Now: finish what's in flight
 
-- [ ] Merge recipe-service `feature/estimated-costs` after testing it in Postman.
-- [ ] Merge frontend `feature/plan-screen` and `feature/meal-detail`.
+- [ ] Test frontend `feature/recipe-costs` in the browser, then merge it (it includes `feature/plan-screen` and `feature/meal-detail`).
 - [ ] Delete user-auth `forgot-password` (already merged).
-- [ ] Refresh `kitchenwise-frontend/CLAUDE.md` (Profile is built; add Plan and meal detail once merged).
+- [ ] Refresh `kitchenwise-frontend/CLAUDE.md` (Profile is built; add Plan, meal detail, and recipe costs once merged).
 
 ## Next: complete the core app
 
