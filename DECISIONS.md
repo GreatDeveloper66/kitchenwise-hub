@@ -2,6 +2,10 @@
 
 A dated log of decisions and why they were made, so settled questions stay settled. Newest first. Add an entry whenever you choose between real alternatives. Dates marked "by" are the latest date the decision was already in place, taken from the repos; exact dates weren't recorded.
 
+## 2026-12-28: Vitest for automated tests, starting with backend API tests
+
+Backend services are tested through their routes with Vitest, Supertest, and an in-memory MongoDB, with paid and external services (OpenAI, Google Places, email) faked. Vitest over Jest because it handles ES modules and TypeScript with less setup and also covers the frontend. Tests live in each service's repo and run in GitHub Actions on every push. No Cucumber for now: it adds a layer to maintain without catching more bugs.
+
 ## 2026-12-09: Hub repo as the single source of truth
 
 The `kitchenwise` folder is its own repo (`kitchenwise-hub`) holding project docs and tracking. Service repos sit inside it and are ignored by its `.gitignore`. No git submodules: they add friction on every commit and aren't worth it for a solo project. STATUS.md stands in for the version snapshot submodules would give. The Claude chat Project mirrors the hub; the hub wins if they disagree.

@@ -8,6 +8,13 @@ Rough order, top first. Move items to STATUS.md's "What works" when they ship, a
 - [ ] Delete user-auth `forgot-password` (already merged).
 - [ ] Refresh `kitchenwise-frontend/CLAUDE.md` (Profile is built; add Plan, meal detail, and recipe costs once merged).
 
+## Alongside: automated testing
+
+- [ ] user-auth: review and merge `feature/api-tests`.
+- [ ] API tests for the other five services, using the same pattern. Include the reconnect fix in diet-profile.
+- [ ] Daily smoke test of the deployed services, using the Postman collection without the paid AI routes.
+- [ ] Frontend tests: Playwright for the main user path, Vitest for utilities.
+
 ## Next: complete the core app
 
 - [ ] Grocery screen in the frontend, using grocery-service `find-grocery-markets-within-radius`.
@@ -24,7 +31,6 @@ Rough order, top first. Move items to STATUS.md's "What works" when they ship, a
 
 - [ ] Protect the unauthenticated AI routes (meal-plan, recipe) from abuse.
 - [ ] Move tokens out of localStorage, or document the tradeoff clearly.
-- [ ] user-auth: use the `protect` middleware instead of inline JWT checks.
 - [ ] meal-plan cleanup: fix or remove `test-dalle` and `test-gpt`; pin `/api/meal-plan` to one day.
 
 ## Later / maybe
