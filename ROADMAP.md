@@ -10,7 +10,8 @@ Rough order, top first. Move items to STATUS.md's "What works" when they ship, a
 
 ## Alongside: automated testing
 
-- [ ] user-auth: review and merge `feature/api-tests`.
+- [ ] Get GitHub Support to remove the billing lock so GitHub Actions can run the user-auth tests.
+- [ ] Optional: pre-push hook in user-auth that runs `npm test`, then in each service as it gets tests.
 - [ ] API tests for the other five services, using the same pattern. Include the reconnect fix in diet-profile.
 - [ ] Daily smoke test of the deployed services, using the Postman collection without the paid AI routes.
 - [ ] Frontend tests: Playwright for the main user path, Vitest for utilities.

@@ -61,7 +61,7 @@ Base: https://user-auth-service-xi.vercel.app · Frontend client: `authService`
 
 Register and login return `{ message, user: { id, email, firstName, lastName }, token }`. Tokens last 1 day.
 
-On `feature/api-tests` (not merged as of 2026-12-28): `/api/health` returns 200 `{ status: "ok", database: "connected" }` or 503 `{ status: "error", database: "unreachable" }`, and routes that use the database return 503 `{ message }` when it can't be reached (previously a 500 after 10 seconds). `profile` and `update-profile` return only `_id`, `firstName`, `lastName`, `email`, `phone`, `createdAt`, and `updatedAt`. A missing or invalid token is always 401, and a phone number already in use is 400.
+Since 2026-12-28: `/api/health` returns 200 `{ status: "ok", database: "connected" }` or 503 `{ status: "error", database: "unreachable" }`, and routes that use the database return 503 `{ message }` when it can't be reached (previously a 500 after 10 seconds). `profile` and `update-profile` return only `_id`, `firstName`, `lastName`, `email`, `phone`, `createdAt`, and `updatedAt`. A missing or invalid token is always 401, and a phone number already in use is 400.
 
 ## kitchenwise-diet-profile-service
 
